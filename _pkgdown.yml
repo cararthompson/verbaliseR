@@ -12,5 +12,6 @@ template:
     bg: '#FFFFFF'
     heading_font:
       google: Bricolage Grotesque
+    base_font: {google: "Karla"}
     headings-font-weight: 600
 
