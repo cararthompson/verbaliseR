@@ -2,23 +2,35 @@
 % Please edit documentation in R/restore_capitals.R
 \name{restore_capitals}
 \alias{restore_capitals}
-\title{Restore sustom capitalisation in a string}
+\title{Restore custom capitalisation in a string}
 \usage{
 restore_capitals(x, items_to_capitalise)
 }
 \arguments{
-\item{x}{A string in which capitalisation needs to be restored}
+\item{x}{A string (or vector of strings) in which capitalisation needs to be
+restored}
 
-\item{items_to_capitalise}{Whole words or acronyms in which capitalisation must be retained; special characters can be included (e.g. "R2-D2")}
+\item{items_to_capitalise}{Whole words or acronyms in which capitalisation
+must be retained; special characters can be included (e.g. "R2-D2").
+Matching ignores case, so items are restored whether their capitalisation
+has been lost completely (e.g. "ebook") or partially (e.g. "Ebook").}
 }
 \value{
-A string with restored capitals
+A string (or vector of strings) with restored capitals
 }
 \description{
-Restore sustom capitalisation in a string
+Restore custom capitalisation in a string
 }
 \examples{
 x <- "Should i tell c-3po the french call him z-6po?"
 restore_capitals(x, c("I", "C-3PO", "French", "Z-6PO"))
 
 }
+\seealso{
+Other verbaliseR functions:
+\code{\link[=listify]{listify()}},
+\code{\link[=num_to_text]{num_to_text()}},
+\code{\link[=pluralise]{pluralise()}},
+\code{\link[=prettify_date]{prettify_date()}}
+}
+\concept{verbaliseR functions}

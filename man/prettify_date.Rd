@@ -6,25 +6,38 @@
 \usage{
 prettify_date(
   date_to_format = Sys.Date(),
-  uk_or_us = "UK",
-  formal_or_informal = "informal"
+  uk_or_us = c("UK", "US"),
+  formal_or_informal = c("informal", "formal")
 )
 }
 \arguments{
-\item{date_to_format}{The date to use. It must be either be of class \code{Date} or a string written as "YYYY-MM-DD" or "YYYY/MM/DD")}
+\item{date_to_format}{The date to use. It must be either be of class \code{Date}
+or a string written as "YYYY-MM-DD" or "YYYY/MM/DD". Can be a vector (e.g. a
+column in \code{dplyr::mutate()}); missing dates stay missing.}
 
-\item{uk_or_us}{Defaults to "UK", which results in outputs like "12th September 2022"; if
-"US", the output resembles "September 12th, 2022".}
+\item{uk_or_us}{Defaults to "UK", which results in outputs like "12th
+September 2022"; if "US", the output resembles "September 12th, 2022".}
 
-\item{formal_or_informal}{Defaults to "informal", so the ordinals are included (e.g. "st", "nd", "rd", "th").
-If "formal" is chosen, the ordinals are omitted (e.g. "12 September 2022").}
+\item{formal_or_informal}{Defaults to "informal", so the ordinals are
+included (e.g. "st", "nd", "rd", "th"). If "formal" is chosen, the ordinals
+are omitted (e.g. "12 September 2022").}
 }
 \value{
-A string (e.g. "12th September 2022")
+A string (e.g. "12th September 2022"), or a character vector the
+same length as \code{date_to_format}
 }
 \description{
 Render ordinal dates in UK or US style
 }
 \examples{
 prettify_date(Sys.Date(), "UK", "informal")
+prettify_date(c("2022-09-01", "2022-09-02"), "US", "formal")
 }
+\seealso{
+Other verbaliseR functions:
+\code{\link[=listify]{listify()}},
+\code{\link[=num_to_text]{num_to_text()}},
+\code{\link[=pluralise]{pluralise()}},
+\code{\link[=restore_capitals]{restore_capitals()}}
+}
+\concept{verbaliseR functions}

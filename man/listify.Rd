@@ -7,11 +7,14 @@
 listify(items, linking_word = "and", oxford_comma = FALSE)
 }
 \arguments{
-\item{items}{A vector of items to turn into a list phrase (e.g. c("a", "b", "c")).}
+\item{items}{A vector of items to turn into a list phrase (e.g. c("a", "b",
+"c")).}
 
 \item{linking_word}{Defaults to "and". Can be anything.}
 
-\item{oxford_comma}{\code{logical}. Defaults to \code{FALSE}. If TRUE, an oxford comma is added (e.g. "a, b, and c").}
+\item{oxford_comma}{\code{logical}. Defaults to \code{FALSE}. If TRUE, an oxford comma
+is added (e.g. "a, b, and c"). This also applies to lists of two items,
+which is useful when nesting lists (e.g. "a, b or c, and d").}
 }
 \value{
 A string in the form of a list (e.g. "a, b and c")
@@ -21,5 +24,14 @@ Turn vectors into lists with any specified linking word
 }
 \examples{
 listify(c("a", "b", "c"), "or")
+listify(c("a", "b", "c"), oxford_comma = TRUE)
 
 }
+\seealso{
+Other verbaliseR functions:
+\code{\link[=num_to_text]{num_to_text()}},
+\code{\link[=pluralise]{pluralise()}},
+\code{\link[=prettify_date]{prettify_date()}},
+\code{\link[=restore_capitals]{restore_capitals()}}
+}
+\concept{verbaliseR functions}

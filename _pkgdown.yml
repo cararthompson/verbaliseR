@@ -1,0 +1,16 @@
+devurl: https://cararthompson.github.io/verbaliseR/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    pkgdown-nav-height: 100px
+    primary: '#2C3D4F'
+    link: '#1E7D4F'
+    dropdown-link-color: '#FFFFFF'
+    dropdown-bg: '#2C3D4F'
+    fg: '#2C3D4F'
+    bg: '#FFFFFF'
+    heading_font:
+      google: Bricolage Grotesque
+    headings-font-weight: 600
+

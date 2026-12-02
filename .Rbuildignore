@@ -1,5 +1,14 @@
 ^verbaliseR\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
-^README.Rmd
-^README.md
+^README\.Rmd$
+^README\.md$
+^\.Rhistory$
+^\.git$
+^air\.toml$
+^\.vscode$
+^\.github$
+^codecov\.yml$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

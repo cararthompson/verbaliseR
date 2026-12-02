@@ -8,26 +8,35 @@ num_to_text(
   number,
   sentence_start = FALSE,
   zero_or_no = "no",
-  uk_or_us = "UK",
+  uk_or_us = c("UK", "US"),
   big_mark = ","
 )
 }
 \arguments{
-\item{number}{Whole number as \code{numeric} or \code{integer}, to be turned into text. Numbers 1-10 are always written out in full,
-regardless of their place in the sentence. Number 11-999 are written out in full if they are at the beginning of a sentence.
-Numbers greater than 1000 are returned as numerals.}
+\item{number}{Whole number(s) as \code{numeric} or \code{integer}, to be turned into
+text. Numbers 0-10 (as well as 100 and 1000) are always written out in full,
+regardless of their place in the sentence. Numbers 11-1000 are written out
+in full if they are at the beginning of a sentence. Numbers greater than
+1000 are returned as numerals, formatted with \code{big_mark}. Negative numbers
+follow the same rules, with "minus" in front (e.g. "minus three"). Numbers
+with decimals are always returned as numerals. Can be a vector (e.g. a
+column in \code{dplyr::mutate()}), in which case each number is turned into text;
+missing values stay missing.}
 
-\item{sentence_start}{Logical. If \code{TRUE}, numbers below 100 are written out in full, and their first letter is capitalised.}
+\item{sentence_start}{Logical. If \code{TRUE}, numbers up to 1000 are written out
+in full, and their first letter is capitalised.}
 
-\item{zero_or_no}{Specify what to print when the number is 0. Defaults to "no". Can be any string.}
+\item{zero_or_no}{Specify what to print when the number is 0. Defaults to
+"no". Can be any string.}
 
-\item{uk_or_us}{Defaults to UK which adds an "and" between "hundred" and other numbers (e.g. "One hundred and five"). If "US"
-is chosen, the "and" is removed (e.g. "One hundred five").}
+\item{uk_or_us}{Defaults to UK which adds an "and" between "hundred" and
+other numbers (e.g. "One hundred and five"). If "US" is chosen, the "and" is
+removed (e.g. "One hundred five").}
 
 \item{big_mark}{Defaults to "," (e.g. "1,999").}
 }
 \value{
-A string
+A character vector the same length as \code{number}
 }
 \description{
 Spell out numbers if they are smaller than ten
@@ -35,5 +44,15 @@ Spell out numbers if they are smaller than ten
 \examples{
 num_to_text(3)
 num_to_text(333, sentence_start = TRUE)
+num_to_text(-3)
+num_to_text(c(0, 5, 50, 5000))
 
 }
+\seealso{
+Other verbaliseR functions:
+\code{\link[=listify]{listify()}},
+\code{\link[=pluralise]{pluralise()}},
+\code{\link[=prettify_date]{prettify_date()}},
+\code{\link[=restore_capitals]{restore_capitals()}}
+}
+\concept{verbaliseR functions}
