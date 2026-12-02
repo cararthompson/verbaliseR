@@ -5,7 +5,7 @@ test_that("num_to_text() writes out 1-10 in full, mid-sentence", {
   expect_equal(num_to_text(10), "ten")
 })
 
-test_that("num_to_text() writes out 1-10 in full with a capital at the start of a sentence", {
+test_that("num_to_text() capitalises 1-10 at the start of a sentence", {
   expect_equal(num_to_text(3, sentence_start = TRUE), "Three")
   expect_equal(num_to_text(10, sentence_start = TRUE), "Ten")
 })
@@ -47,7 +47,7 @@ test_that("num_to_text() writes out the tens at the start of a sentence", {
   expect_equal(num_to_text(99, sentence_start = TRUE), "Ninety-nine")
 })
 
-test_that("num_to_text() writes out the hundreds at the start of a sentence, UK style", {
+test_that("num_to_text() spells out hundreds at sentence start, UK style", {
   expect_equal(num_to_text(100, sentence_start = TRUE), "One hundred")
   expect_equal(num_to_text(300, sentence_start = TRUE), "Three hundred")
   expect_equal(num_to_text(105, sentence_start = TRUE), "One hundred and five")
@@ -66,7 +66,7 @@ test_that("num_to_text() writes out the hundreds at the start of a sentence, UK 
   )
 })
 
-test_that("num_to_text() writes out the hundreds at the start of a sentence, US style", {
+test_that("num_to_text() spells out hundreds at sentence start, US style", {
   expect_equal(
     num_to_text(300, sentence_start = TRUE, uk_or_us = "US"),
     "Three hundred"
@@ -106,7 +106,7 @@ test_that("num_to_text() writes out one thousand, without a warning", {
   expect_equal(num_to_text(1000, sentence_start = TRUE), "One thousand")
 })
 
-test_that("num_to_text() keeps numbers above 1000 as numerals with a big mark, and warns", {
+test_that("num_to_text() warns and adds a big mark above 1000", {
   expect_warning(
     out <- num_to_text(1001),
     class = "verbaliseR_warning_big_number"
@@ -157,7 +157,7 @@ test_that("num_to_text() keeps decimals as numerals, as given, and warns", {
   expect_equal(out, "1.50")
 })
 
-test_that("negative numbers follow the same rules as positive numbers, with 'minus'", {
+test_that("negatives follow the same rules as positives, with 'minus'", {
   expect_equal(num_to_text(-3), "minus three")
   expect_equal(num_to_text(-10), "minus ten")
   expect_equal(num_to_text(-100), "minus one hundred")
@@ -188,7 +188,7 @@ test_that("negative numbers follow the same rules as positive numbers, with 'min
   expect_equal(out, "-3.5")
 })
 
-test_that("num_to_text() accepts integers, and numbers stored as text or factors", {
+test_that("num_to_text() accepts integers, text and factors", {
   expect_equal(num_to_text(5L), "five")
   expect_equal(num_to_text("7"), "seven")
   expect_equal(num_to_text(factor("7")), "seven")

@@ -1,4 +1,4 @@
-test_that("restore_capitals() restores capitals in whole words, including special characters", {
+test_that("restore_capitals() restores whole words, with special characters", {
   x <- "Should i tell c-3po the french call him z-6po?"
   expect_equal(
     restore_capitals(x, c("I", "C-3PO", "French", "Z-6PO")),
@@ -18,12 +18,12 @@ test_that("restore_capitals() only touches whole words", {
   expect_equal(restore_capitals("my_r_file", "R"), "my_r_file")
 })
 
-test_that("restore_capitals() leaves the string alone if there's nothing to restore", {
+test_that("restore_capitals() leaves strings with nothing to restore alone", {
   expect_equal(restore_capitals("nothing here", "R"), "nothing here")
   expect_equal(restore_capitals("nothing here", character(0)), "nothing here")
 })
 
-test_that("restore_capitals() works on a vector of strings, keeping missing ones missing", {
+test_that("restore_capitals() works on vectors and keeps NAs as NA", {
   expect_equal(restore_capitals(c("i am", "am i"), "I"), c("I am", "am I"))
   expect_equal(restore_capitals(c("i am", NA), "I"), c("I am", NA))
 })

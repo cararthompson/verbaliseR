@@ -40,7 +40,7 @@ test_that("date-times keep the date in their own time zone", {
   )
 })
 
-test_that("prettify_date() picks the right ordinal for every day of the month", {
+test_that("prettify_date() picks the right ordinal for every day", {
   expected <- c(
     "1st",
     "2nd",
@@ -148,7 +148,7 @@ test_that("month names are in English, whatever the locale", {
 
 # Vectors ----
 
-test_that("prettify_date() works on a vector of dates, keeping missing ones missing", {
+test_that("prettify_date() works on vectors, keeping missing dates missing", {
   expect_equal(
     prettify_date(c("2022-09-01", "2022/09/02")),
     c("1st September 2022", "2nd September 2022")

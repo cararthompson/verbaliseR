@@ -34,14 +34,14 @@ test_that("pluralise() can swap the word for its plural", {
   )
 })
 
-test_that("pluralise() capitalises the word at the start of a sentence when there's no number", {
+test_that("pluralise() capitalises the word at sentence start if no number", {
   expect_equal(
     pluralise("penguin", 3, include_number = FALSE, sentence_start = TRUE),
     "Penguins"
   )
 })
 
-test_that("sentence_start only capitalises the first letter, keeping the rest", {
+test_that("sentence_start only capitalises the first letter", {
   expect_equal(
     pluralise("NHS trust", 2, include_number = FALSE, sentence_start = TRUE),
     "NHS trusts"

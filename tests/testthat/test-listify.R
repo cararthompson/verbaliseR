@@ -1,4 +1,4 @@
-test_that("listify() joins three or more items with commas and the linking word", {
+test_that("listify() joins 3+ items with commas and the linking word", {
   expect_equal(listify(c("a", "b", "c")), "a, b and c")
   expect_equal(listify(c("a", "b", "c", "d")), "a, b, c and d")
 })
@@ -50,7 +50,7 @@ test_that("listify() returns an empty character vector when given nothing", {
   expect_equal(listify(character(0)), character(0))
 })
 
-test_that("an Oxford comma is added to a list of two items too (useful for nesting)", {
+test_that("two items get an Oxford comma too (useful for nesting)", {
   expect_equal(listify(c("a", "b"), oxford_comma = TRUE), "a, and b")
 })
 
