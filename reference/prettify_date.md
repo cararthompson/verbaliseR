@@ -48,7 +48,7 @@ Other verbaliseR functions: [`listify()`](listify.md),
 
 ``` r
 prettify_date(Sys.Date(), "UK", "informal")
-#> [1] "2nd December 2026"
+#> [1] "3rd December 2026"
 prettify_date(c("2022-09-01", "2022-09-02"), "US", "formal")
 #> [1] "September 1, 2022" "September 2, 2022"
 ```
