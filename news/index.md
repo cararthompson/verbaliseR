@@ -1,5 +1,7 @@
 # Changelog
 
+## verbaliseR (development version)
+
 ## verbaliseR 0.2.0
 
 CRAN release: 2026-12-04
