@@ -43,7 +43,7 @@ paste0(
 
 ## Installation
 
-Install from GitHub:
+Install from CRAN or GitHub:
 
 ``` r
 # From CRAN
@@ -137,7 +137,7 @@ verbaliseR::listify(c("a", "b", "c"))
     ## [1] "a, b and c"
 
 ``` r
-# to which you can choose add an Oxford comma
+# to which you can choose to add an Oxford comma
 verbaliseR::listify(c("a", "b", "c"), oxford_comma = TRUE)
 ```
 
@@ -174,7 +174,7 @@ verbaliseR::listify(
 
 ## `prettify_date()`
 
-Takes a `date` or string formatted as “YYYY_MM_DD” or “YYYY/MM/DD” and
+Takes a `date` or string formatted as “YYYY-MM-DD” or “YYYY/MM/DD” and
 returns a string which is the date formatted in prose. Options include
 UK/US style and formal/informal (without / with the ordinals)
 
@@ -183,7 +183,7 @@ UK/US style and formal/informal (without / with the ordinals)
 verbaliseR::prettify_date(Sys.Date())
 ```
 
-    ## [1] "2nd December 2026"
+    ## [1] "14th December 2026"
 
 ``` r
 # Can also do US style
@@ -264,8 +264,8 @@ verbaliseR::num_to_text(1.25, sentence_start = TRUE)
 verbaliseR::num_to_text(3333, sentence_start = TRUE)
 ```
 
-    ## Warning: Numbers greater than 1000 are returned as numerals, regardless of their place
-    ## in the sentence.
+    ## Warning: Numbers greater than 1000 are returned as numerals, regardless of
+    ## their place in the sentence.
 
     ## [1] "3,333"
 
@@ -274,8 +274,8 @@ verbaliseR::num_to_text(3333, sentence_start = TRUE)
 verbaliseR::num_to_text(3333, sentence_start = TRUE, big_mark = " ")
 ```
 
-    ## Warning: Numbers greater than 1000 are returned as numerals, regardless of their place
-    ## in the sentence.
+    ## Warning: Numbers greater than 1000 are returned as numerals, regardless of
+    ## their place in the sentence.
 
     ## [1] "3 333"
 
@@ -302,8 +302,8 @@ so the odd `NA` won’t stop the function from being applied to the other
 rows.
 
 ``` r
-palmerpenguins::penguins %>%
-  dplyr::count(species, island) %>%
+palmerpenguins::penguins |>
+  dplyr::count(species, island) |>
   dplyr::mutate(
     sentence = paste0(
       verbaliseR::pluralise("penguin", n, sentence_start = TRUE),
@@ -315,7 +315,7 @@ palmerpenguins::penguins %>%
       island,
       "."
     )
-  ) %>%
+  ) |>
   dplyr::pull(sentence)
 ```
 
@@ -335,7 +335,7 @@ palmerpenguins::penguins |>
   dplyr::summarise(
     n_islands = dplyr::n_distinct(island),
     islands = verbaliseR::listify(unique(island))
-  ) %>%
+  ) |>
   dplyr::mutate(
     sentence = paste0(
       species,
@@ -357,6 +357,6 @@ palmerpenguins::penguins |>
 
 - Report bugs or suggest new features
   [here](https://github.com/cararthompson/verbaliseR/issues).
-- Open to PRs from rstats users who want to make `num_to_text` and
+- Open to PRs from rstats users who want to make `num_to_text()` and
   `prettify_date()` work in different languages.
 - Logo by Jenny Legrand

@@ -39,7 +39,7 @@ paste0(
 
 ## Installation
 
-Install from GitHub:
+Install from CRAN or GitHub:
 
 ```{r, eval = FALSE}
 # From CRAN
@@ -94,7 +94,7 @@ Takes a vector and returns a string where the items in the vector are listed in 
 # The default returns a list with "and" ...
 verbaliseR::listify(c("a", "b", "c"))
 
-# to which you can choose add an Oxford comma
+# to which you can choose to add an Oxford comma
 verbaliseR::listify(c("a", "b", "c"), oxford_comma = TRUE)
 
 # You can modify the linking word...
@@ -117,7 +117,7 @@ verbaliseR::listify(
 
 ## `prettify_date()`
 
-Takes a `date` or string formatted as "YYYY_MM_DD" or "YYYY/MM/DD" and returns a string which is the date formatted in prose. Options include UK/US style and formal/informal (without / with the ordinals)
+Takes a `date` or string formatted as "YYYY-MM-DD" or "YYYY/MM/DD" and returns a string which is the date formatted in prose. Options include UK/US style and formal/informal (without / with the ordinals)
 
 ```{r}
 # Defaults to UK style, informal
@@ -183,8 +183,8 @@ verbaliseR::restore_capitals(x, c("I", "C-3PO", "French", "Z-6PO"))
 Since version 0.2.0, `num_to_text()`, `pluralise()`, `prettify_date()` and `restore_capitals()` all work on whole vectors, so you can use them inside `dplyr::mutate()` to write a sentence for every row of your data. Handy for creating the content of tooltips! Missing values stay missing, so the odd `NA` won't stop the function from being applied to the other rows.
 
 ```{r, warning=FALSE, message=FALSE}
-palmerpenguins::penguins %>%
-  dplyr::count(species, island) %>%
+palmerpenguins::penguins |>
+  dplyr::count(species, island) |>
   dplyr::mutate(
     sentence = paste0(
       verbaliseR::pluralise("penguin", n, sentence_start = TRUE),
@@ -196,7 +196,7 @@ palmerpenguins::penguins %>%
       island,
       "."
     )
-  ) %>%
+  ) |>
   dplyr::pull(sentence)
 ```
 
@@ -208,7 +208,7 @@ palmerpenguins::penguins |>
   dplyr::summarise(
     n_islands = dplyr::n_distinct(island),
     islands = verbaliseR::listify(unique(island))
-  ) %>%
+  ) |>
   dplyr::mutate(
     sentence = paste0(
       species,
@@ -226,5 +226,5 @@ palmerpenguins::penguins |>
 ## Further information
 
 - Report bugs or suggest new features [here](https://github.com/cararthompson/verbaliseR/issues). 
-- Open to PRs from rstats users who want to make `num_to_text` and `prettify_date()` work in different languages.
+- Open to PRs from rstats users who want to make `num_to_text()` and `prettify_date()` work in different languages.
 - Logo by Jenny Legrand
