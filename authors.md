@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/cararthompson/verbaliseR/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/cararthompson/verbaliseR/blob/v0.2.0/DESCRIPTION)
 
 Thompson C (2026). *verbaliseR: Make your Text Mighty Fine*. R package
 version 0.2.0, <https://github.com/cararthompson/verbaliseR>.

@@ -2,6 +2,8 @@
 
 ## verbaliseR 0.2.0
 
+CRAN release: 2026-12-04
+
 ### New features
 
 - [`num_to_text()`](../reference/num_to_text.md),
